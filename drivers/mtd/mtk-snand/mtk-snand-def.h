@@ -93,7 +93,10 @@ struct snand_flash_info {
 	const struct snand_io_cap *cap_rd;
 	const struct snand_io_cap *cap_pl;
 	snand_select_die_t select_die;
+	uint32_t flags;
 };
+
+#define SNAND_F_HAS_CR_FEAT_BIT		BIT(0)
 
 #define SNAND_INFO(_model, _id, _memorg, _cap_rd, _cap_pl, ...) \
 	{ .model = (_model), .id = _id, .memorg = _memorg, \

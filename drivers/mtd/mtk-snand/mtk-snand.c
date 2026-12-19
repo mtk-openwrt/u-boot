@@ -1789,7 +1789,8 @@ static int mtk_snand_setup(struct mtk_snand *snf,
 		mtk_snand_unlock(snf);
 
 		/* Enable/disable quad-spi */
-		mtk_snand_qspi_control(snf, snf->quad_spi_op);
+		mtk_snand_qspi_control(snf, snf->quad_spi_op &&
+				       !(snand_info->flags & SNAND_F_HAS_CR_FEAT_BIT));
 	}
 
 	mtk_snand_select_die(snf, 0);
